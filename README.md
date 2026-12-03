@@ -1,5 +1,4 @@
 # Risk-assessment
-# NAME: S.SATHEESWARI
 # REG NO: 212225240141
 # ASSET-ORIENTED RISK ASSESSMENT OF STORAGE ASSETS IN AWS
 
@@ -120,4 +119,92 @@ Record:
 
 **Screenshot:** Bucket Policy Section
 
+<img width="1495" height="757" alt="image" src="https://github.com/user-attachments/assets/24eeaa95-662a-4574-b152-ee556cdc7eda" />
+
+## Step 7: Check Object Ownership and ACL
+
+1. In **Permissions**, locate **Object Ownership**.
+2. Record the current configuration.
+
+A common secure configuration is:
+
+**Bucket owner enforced**
+
+This means:
+
+* ACLs are disabled.
+* Objects are owned by the bucket owner.
+* Access is controlled using policies.
+
+**Screenshot:** Object Ownership
+
+<img width="1486" height="765" alt="image" src="https://github.com/user-attachments/assets/5f063505-77a5-4f7e-b53f-1b4bd73ce4e6" />
+
+## Step 8: Check Server Access Logging
+
+1. Go to **Properties**.
+2. Locate **Server access logging**.
+3. Record whether it is:
+
+   * Enabled
+   * Disabled
+
+### Security Purpose
+
+Logging helps investigate suspicious or unauthorized access to the bucket.
+
+**Screenshot:** Server Access Logging
+
+<img width="1492" height="766" alt="image" src="https://github.com/user-attachments/assets/07629846-e57c-4679-bea4-20d0c1bcc7c7" />
+
+
+# PART B — AWS RISK ASSESSMENT
+
+After checking the S3 configuration, identify possible vulnerabilities and threats.
+
+## Risk Formula
+
+**Risk Score = Likelihood × Impact**
+
+### Likelihood Scale
+
+| Score | Description |
+| ----: | ----------- |
+|     1 | Very Low    |
+|     2 | Low         |
+|     3 | Medium      |
+|     4 | High        |
+|     5 | Very High   |
+
+---
+
+## Sample AWS Risk Assessment
+
+> **Important:** Students must use their **actual configuration** while preparing the final table.
+
+| Asset     | Vulnerability            | Threat                                           | Likelihood | Impact | Risk Score | Risk Level | Recommended Mitigation     |
+| --------- | ------------------------ | ------------------------------------------------ | ---------: | -----: | ---------: | ---------- | -------------------------- |
+| S3 Bucket | Versioning disabled      | Accidental/malicious data deletion               |          3 |      4 |         12 | High       | Enable versioning          |
+| S3 Bucket | Access logging disabled  | Difficult investigation of unauthorized activity |          3 |      3 |          9 | Medium     | Enable appropriate logging |
+| S3 Bucket | Public access enabled*   | Unauthorized data access                         |          4 |      5 |         20 | Critical   | Enable Block Public Access |
+| S3 Bucket | Weak access permissions* | Unauthorized modification/access                 |          3 |      4 |         12 | High       | Apply least privilege      |
+
+---
+
+<img width="1032" height="542" alt="image" src="https://github.com/user-attachments/assets/0407c799-ae81-4be6-a9c7-efb5a7e88bed" />
+
+
+# PART C — FINAL RISK SUMMARY
+
+Students should summarize the identified risks.
+
+| Cloud | Asset        | Major Risk          | Risk Level | Mitigation                   |
+| ----- | ------------ | ------------------- | ---------- | ---------------------------- |
+| AWS   | S3 Bucket    | Versioning disabled | High       | Enable versioning            |
+| AWS   | S3 Bucket    | Logging disabled    | Medium     | Enable appropriate logging   |
+
+---
+# RESULT
+
+The storage assets in **AWS S3** are identified and analyzed. Various security configurations, vulnerabilities, threats, likelihood, and impacts were evaluated. Risk scores were calculated using the **Likelihood × Impact** method, and appropriate security mitigation measures were recommended.
 
